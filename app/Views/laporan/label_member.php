@@ -1,3 +1,5 @@
+<?php /** @var string $title */ ?>
+<?php /** @var array $members */ ?>
 <?= $this->extend('layouts/template') ?>
 
 <?= $this->section('header') ?>
@@ -27,8 +29,8 @@
                     <th>Kode Member</th>
                     <th>Nama Member</th>
                     <th>Email</th>
-                    <th>Kontak</th>
-                    <th>Status</th>
+                    <th>Telepon</th>
+                    <th>Alamat</th>
                     <th width="130">Aksi</th>
                 </tr>
             </thead>
@@ -36,11 +38,11 @@
                 <?php $no = 0; foreach ($members as $member): $no++; ?>
                 <tr>
                     <td><?= $no ?></td>
-                    <td><?= esc('MEM-' . str_pad($member['id_member'], 4, '0', STR_PAD_LEFT)) ?></td>
+                    <td><?= esc($member['code_member']) ?></td>
                     <td><?= esc($member['name_member']) ?></td>
-                    <td><?= esc($member['email_member']) ?></td>
-                    <td><?= esc($member['contact_member']) ?></td>
-                    <td><?= esc($member['status_member']) ?></td>
+                    <td><?= esc($member['email_member'] ?? '-') ?></td>
+                    <td><?= esc($member['phone_member'] ?? '-') ?></td>
+                    <td><?= esc($member['address_member'] ?? '-') ?></td>
                     <td>
                         <a href="<?= base_url('/laporan/cetak-label-member/' . $member['id_member']) ?>" target="_blank" class="btn btn-warning btn-sm">
                             <i class="fas fa-tag"></i> Cetak Label

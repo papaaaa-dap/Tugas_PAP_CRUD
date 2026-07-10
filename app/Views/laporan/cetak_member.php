@@ -1,3 +1,5 @@
+<?php /** @var string $title */ ?>
+<?php /** @var array $members */ ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -32,20 +34,24 @@
         <thead>
             <tr>
                 <th>No.</th>
+                <th>Kode</th>
                 <th>Nama Member</th>
                 <th>Email</th>
-                <th>Kontak</th>
-                <th>Status</th>
+                <th>Telepon</th>
+                <th>Alamat</th>
+                <th>Tgl Bergabung</th>
             </tr>
         </thead>
         <tbody>
             <?php $no = 0; foreach ($members as $member): $no++; ?>
             <tr>
                 <td><?= $no ?></td>
+                <td><?= esc($member['code_member']) ?></td>
                 <td><?= esc($member['name_member']) ?></td>
-                <td><?= esc($member['email_member']) ?></td>
-                <td><?= esc($member['contact_member']) ?></td>
-                <td><?= esc($member['status_member']) ?></td>
+                <td><?= esc($member['email_member'] ?? '-') ?></td>
+                <td><?= esc($member['phone_member'] ?? '-') ?></td>
+                <td><?= esc($member['address_member'] ?? '-') ?></td>
+                <td><?= esc($member['join_date'] ?? '-') ?></td>
             </tr>
             <?php endforeach; ?>
         </tbody>

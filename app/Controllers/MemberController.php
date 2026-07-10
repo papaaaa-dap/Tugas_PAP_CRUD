@@ -1,15 +1,16 @@
 <?php
 
 namespace App\Controllers;
-
-use App\Controllers\BaseController;
 use App\Models\MemberModel;
 
 class MemberController extends BaseController
 {
-    public function index()
+    public function index(): string
     {
-        $data['title'] = 'Data Member';
+        $memberModel = new MemberModel();
+        $data['members'] = $memberModel->findAll();
+        $data['title']   = 'Daftar Member';
+
         return view('members/index', $data);
     }
 
@@ -18,6 +19,12 @@ class MemberController extends BaseController
         $memberModel = new MemberModel();
         $data['members'] = $memberModel->findAll();
         return view('members/_table', $data);
+    }
+
+    public function create()
+    {
+        $data['title'] = 'Tambah Member';
+        return view('members/create', $data);
     }
 
     public function ajaxCreate()
@@ -29,7 +36,7 @@ class MemberController extends BaseController
     {
         $memberModel = new MemberModel();
         $data['detail_member'] = $memberModel->find($id);
-        $data['id_member'] = $id;
+        $data['id'] = $id;
         return view('members/_edit', $data);
     }
 
@@ -38,55 +45,113 @@ class MemberController extends BaseController
         if ($this->request->isAJAX()) {
             $memberModel = new MemberModel();
             $isSaved = $memberModel->save([
-                'name_member' => $this->request->getPost('name_member'),
-                'email_member' => $this->request->getPost('email_member'),
-                'contact_member' => $this->request->getPost('contact_member'),
-                'status_member' => $this->request->getPost('status_member'),
+                'code_member'    => $this->request->getPost('kode'),
+                'name_member'    => $this->request->getPost('nama'),
+                'email_member'   => $this->request->getPost('email'),
+                'phone_member'   => $this->request->getPost('telepon'),
+                'address_member' => $this->request->getPost('alamat'),
+                'join_date'      => $this->request->getPost('tanggal_bergabung'),
             ]);
 
             if ($isSaved) {
                 return $this->response->setJSON(['status' => 'success', 'code' => 200, 'message' => 'Member berhasil disimpan!']);
+            } else {
+                return $this->response->setJSON(['status' => 'error', 'code' => 500, 'message' => 'Gagal menyimpan member. Silakan coba lagi.']);
             }
+        }
 
-            return $this->response->setJSON(['status' => 'error', 'code' => 500, 'message' => 'Gagal menyimpan member. Silakan coba lagi.']);
+        $memberModel = new MemberModel();
+        $isSaved = $memberModel->save([
+            'code_member'    => $this->request->getPost('kode'),
+            'name_member'    => $this->request->getPost('nama'),
+            'email_member'   => $this->request->getPost('email'),
+            'phone_member'   => $this->request->getPost('telepon'),
+            'address_member' => $this->request->getPost('alamat'),
+            'join_date'      => $this->request->getPost('tanggal_bergabung'),
+        ]);
+
+        if ($isSaved) {
+            session()->setFlashdata('success', 'Member berhasil disimpan!');
+        } else {
+            session()->setFlashdata('error', 'Gagal menyimpan member. Silakan coba lagi.');
         }
 
         return redirect()->to('/list/members');
+    }
+
+    public function edit(int $id)
+    {
+        $memberModel           = new MemberModel();
+        $data['title']         = 'Edit Member';
+        $data['detail_member'] = $memberModel->find($id);
+        $data['id']            = $id;
+
+        return view('members/edit', $data);
     }
 
     public function update()
     {
         if ($this->request->isAJAX()) {
-            $id = $this->request->getPost('id_member');
+            $id          = $this->request->getPost('id');
             $memberModel = new MemberModel();
+
             $isUpdated = $memberModel->update($id, [
-                'name_member' => $this->request->getPost('name_member'),
-                'email_member' => $this->request->getPost('email_member'),
-                'contact_member' => $this->request->getPost('contact_member'),
-                'status_member' => $this->request->getPost('status_member'),
+                'code_member'    => $this->request->getPost('kode'),
+                'name_member'    => $this->request->getPost('nama'),
+                'email_member'   => $this->request->getPost('email'),
+                'phone_member'   => $this->request->getPost('telepon'),
+                'address_member' => $this->request->getPost('alamat'),
+                'join_date'      => $this->request->getPost('tanggal_bergabung'),
             ]);
 
             if ($isUpdated) {
                 return $this->response->setJSON(['status' => 'success', 'code' => 200, 'message' => 'Member berhasil diperbarui!']);
+            } else {
+                return $this->response->setJSON(['status' => 'error', 'code' => 500, 'message' => 'Gagal memperbarui member. Silakan coba lagi.']);
             }
+        }
 
-            return $this->response->setJSON(['status' => 'error', 'code' => 500, 'message' => 'Gagal memperbarui member. Silakan coba lagi.']);
+        $id          = $this->request->getPost('id');
+        $memberModel = new MemberModel();
+
+        $isUpdated = $memberModel->update($id, [
+            'code_member'    => $this->request->getPost('kode'),
+            'name_member'    => $this->request->getPost('nama'),
+            'email_member'   => $this->request->getPost('email'),
+            'phone_member'   => $this->request->getPost('telepon'),
+            'address_member' => $this->request->getPost('alamat'),
+            'join_date'      => $this->request->getPost('tanggal_bergabung'),
+        ]);
+
+        if ($isUpdated) {
+            session()->setFlashdata('success', 'Member berhasil diperbarui!');
+        } else {
+            session()->setFlashdata('error', 'Gagal memperbarui member. Silakan coba lagi.');
         }
 
         return redirect()->to('/list/members');
     }
 
-    public function delete($id)
+    public function delete(int $id)
     {
         if ($this->request->isAJAX()) {
             $memberModel = new MemberModel();
-            $isDeleted = $memberModel->delete($id);
+            $isDeleted   = $memberModel->delete($id);
 
             if ($isDeleted) {
                 return $this->response->setJSON(['status' => 'success', 'code' => 200, 'message' => 'Member berhasil dihapus!']);
+            } else {
+                return $this->response->setJSON(['status' => 'error', 'code' => 500, 'message' => 'Gagal menghapus member. Silakan coba lagi.']);
             }
+        }
 
-            return $this->response->setJSON(['status' => 'error', 'code' => 500, 'message' => 'Gagal menghapus member. Silakan coba lagi.']);
+        $memberModel = new MemberModel();
+        $isDeleted   = $memberModel->delete($id);
+
+        if ($isDeleted) {
+            session()->setFlashdata('success', 'Member berhasil dihapus!');
+        } else {
+            session()->setFlashdata('error', 'Gagal menghapus member. Silakan coba lagi.');
         }
 
         return redirect()->to('/list/members');

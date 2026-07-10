@@ -28,17 +28,29 @@
                         <p>Master Member</p>
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a href="<?= base_url('/list/transactions') ?>" class="nav-link">
-                        <i class="nav-icon fas fa-book-reader"></i>
-                        <p>Transaksi Peminjaman</p>
+
+                <li class="nav-item has-treeview">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-exchange-alt"></i>
+                        <p>
+                            Peminjaman
+                            <i class="right fas fa-angle-left"></i>
+                        </p>
                     </a>
-                </li>
-                <li class="nav-item">
-                    <a href="<?= base_url('/list/pengembalian') ?>" class="nav-link">
-                        <i class="nav-icon fas fa-undo"></i>
-                        <p>Transaksi Pengembalian</p>
-                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="<?= base_url('/peminjaman') ?>" class="nav-link">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Tambah Peminjaman</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="<?= base_url('/peminjaman/semua') ?>" class="nav-link">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Daftar Peminjaman</p>
+                            </a>
+                        </li>
+                    </ul>
                 </li>
 
                 <li class="nav-item has-treeview">
@@ -65,7 +77,7 @@
                         <li class="nav-item">
                             <a href="<?= base_url('/laporan/member') ?>" class="nav-link">
                                 <i class="far fa-circle nav-icon"></i>
-                                <p>Cetak Member</p>
+                                <p>Laporan Data Member</p>
                             </a>
                         </li>
                         <li class="nav-item">

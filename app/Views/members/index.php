@@ -1,3 +1,5 @@
+<?php /** @var string $title */ ?>
+<?php /** @var array $members */ ?>
 <?= $this->extend('layouts/template') ?>
 
 <?= $this->section('header') ?>
@@ -37,21 +39,9 @@
 <div class="card" id="memberCard">
     <div class="card-header">
         <h3 class="card-title">Data Member</h3>
-        
-    <?php if(session()->getFlashdata('success')): ?>
-            <div class="alert alert-success">
-                <?= session()->getFlashdata('success') ?>
-            </div>
-        <?php endif; ?>
-        
-        <?php if(session()->getFlashdata('error')): ?>
-            <div class="alert alert-danger">
-                <?= session()->getFlashdata('error') ?>
-            </div>
-        <?php endif; ?>
 
         <div class="card-tools">
-            <a href="<?= base_url('ajax/create/member') ?>" class="btn btn-primary btn-sm" id="addBtn">
+            <a href="<?= base_url('create/member') ?>" class="btn btn-primary btn-sm" id="addBtn" data-toggle="modal" data-target="#formModal">
                 <i class="fas fa-plus"></i> Tambah Member
             </a>
         </div>
@@ -59,7 +49,7 @@
 
     <div class="card-body table-responsive">
         <table class="table table-bordered table-striped" id="memberTable">
-        
+
         </table>
     </div>
 </div>

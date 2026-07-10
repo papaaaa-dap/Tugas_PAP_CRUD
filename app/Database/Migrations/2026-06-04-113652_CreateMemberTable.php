@@ -8,29 +8,38 @@ class CreateMemberTable extends Migration
 {
     public function up()
     {
-        //
-        $this-> forge->addField([
-            'id_member'=> [
-            'type'=>'INT',
-            'constraint'=>11,
-            'unsigned'=>true,
-            'auto_increment'=>true,
+        $this->forge->addField([
+            'id_member' => [
+                'type'           => 'INT',
+                'constraint'     => 11,
+                'auto_increment' => true,
+                'unsigned'       => true,
             ],
-            'name_member'=> [
-                'type'=>'VARCHAR',
-                'constraint'=>255,
+            'code_member' => [
+                'type'       => 'VARCHAR',
+                'constraint' => 20,
             ],
-            'email_member'=> [
-                'type'=>'VARCHAR',
-                'constraint'=>255,
+            'name_member' => [
+                'type'       => 'VARCHAR',
+                'constraint' => 100,
             ],
-            'contact_member'=> [
-                'type'=>'VARCHAR',
-                'constraint'=>30,
+            'email_member' => [
+                'type'       => 'VARCHAR',
+                'constraint' => 100,
+                'null'       => true,
             ],
-            'status_member'=> [
-                'type'=>'VARCHAR',
-                'constraint'=>20,
+            'phone_member' => [
+                'type'       => 'VARCHAR',
+                'constraint' => 20,
+                'null'       => true,
+            ],
+            'address_member' => [
+                'type' => 'TEXT',
+                'null' => true,
+            ],
+            'join_date' => [
+                'type' => 'DATE',
+                'null' => true,
             ],
             'created_at' => [
                 'type' => 'DATETIME',
@@ -51,7 +60,6 @@ class CreateMemberTable extends Migration
 
     public function down()
     {
-        //
         $this->forge->dropTable('members');
     }
 }
